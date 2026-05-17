@@ -3,7 +3,7 @@
     <h1>To Do List</h1>
     <input v-model="newTodo" placeholder="Add a new todo..." @keyup.enter="addTodo" />
 
-    <button @click="addTodo">Tambah Todo List</button>
+    <button @add="addTodo">Tambah Todo List</button>
 
     <!-- <ul> -->
       <TodoLists :todos="todos" @delete="removeTodo" @toggle="toggleTodo"/>
@@ -16,9 +16,9 @@
       <!-- <li v-for="(todo, index) in todos" :key="index">
         {{ todo }}
       </li> -->
-      <button v-if="todos.length" @click="clearTodo">Hapus Semua</button>
+      <button v-if="total " @click="clearTodo">Hapus Semua</button>
     <!-- </ul> -->
-    <p v-if="todos.length === 0">Belum ada Todo</p>
+    <p v-if="total  === 0">Belum ada Todo</p>
   </div>
 </template>
 
@@ -26,30 +26,38 @@
 import { ref } from "vue";
 // import TodoItems from "./components/ToDoItems.vue";
 import TodoLists from "./components/TodoList.vue";
+import { useTodo } from "./composable/useTodo";
 const newTodo = ref("");
-const todos = ref([]);
+// const todos = ref([]);
+const {
+  todos,
+  addTodo,
+  removeTodo,
+  toggleTodo,
+  total
+} = useTodo
 
-const addTodo = () => {
-  if (newTodo.value.trim() !== "") {
-    todos.value.push({
-      text: newTodo.value.trim(),
-      done: false
-    });
-    newTodo.value = "";
-  }
-};
+// const addTodo = () => {
+//   if (newTodo.value.trim() !== "") {
+//     todos.value.push({
+//       text: newTodo.value.trim(),
+//       done: false
+//     });
+//     newTodo.value = "";
+//   }
+// };
 
-const removeTodo = (index) => {
-  todos.value.splice(index, 1);
-};
+// const removeTodo = (index) => {
+//   todos.value.splice(index, 1);
+// };
 
 const clearTodo = () => {
   todos.value = [];
 };
 
-const toggleTodo = (index) => {
-  todos.value[index].done = !todos.value[index].done
-}
+// const toggleTodo = (index) => {
+//   todos.value[index].done = !todos.value[index].done
+// }
 </script>
 
 <style>
